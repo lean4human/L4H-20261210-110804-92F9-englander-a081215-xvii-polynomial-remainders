@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110804-92F9-englander-a081215-xvii-polynomial-remainders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, let $a(n)$ be the exact integer quotient defining OEIS A081215.\n\n$$\na(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.\n$$\n\nIs the following assertion true? For every positive integer $k$, there is a fixed family of complex polynomials $P_{k,0},\\ldots,P_{k,2k-1}$, each of degree exactly $k$, such that for every integer $n>k$,\n\n$$\nP_{k,\\,n\\bmod 2k}(n)=a(n)\\bmod \\bigl(n^k+(-1)^k\\bigr).\n$$",
+          "title": "Englander’s Conjecture XVII on polynomial remainders of OEIS A081215",
+          "value": "The conjecture asks whether fixing $k$ and the residue class of $n$ makes the remainder of the self-power quotient a polynomial in $n$ of degree $k$."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，令 $a(n)$ 为下式给出的整数商，即 OEIS A081215 的第 $n$ 项。\n\n$$\na(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.\n$$\n\n下述断言是否成立？对每个正整数 $k$，存在一组固定的复系数多项式 $P_{k,0},\\ldots,P_{k,2k-1}$，每个多项式的次数恰为 $k$，使得对每个整数 $n>k$ 都有\n\n$$\nP_{k,\\,n\\bmod 2k}(n)=a(n)\\bmod \\bigl(n^k+(-1)^k\\bigr).\n$$",
+          "title": "恩格兰德关于 OEIS A081215 多项式余数的猜想 XVII",
+          "value": "猜想问，固定 $k$ 和 $n$ 的剩余类后，自幂整数商的余数能否由一个关于 $n$ 的 $k$ 次多项式给出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mathew Englander"
+        ],
+        "locator": "Conjecture XVII, PDF p. 5 and the opening paragraph on p. 66. The quotient is defined on PDF p. 1.",
+        "path": "README.md",
+        "prior_credit": "Mathew Englander posed Conjecture XVII. His Theorem III proves the remainder formula for $k=1$ on the domain $n>2$. TrureTuring’s cited Lean declaration refutes the full conjecture over $\\mathbb{C}$ using the even residue class for $k=1$, including $n=2$.",
+        "revision": "3821e709bc1e355709a09ee98000c6bbf9b52b15",
+        "sha256": "5939cb3e691fbad11994158ac9ae4442e601cfd81cdad68f0da71463c2ce5435"
+      },
+      "state": "preparing",
+      "target_digest": "ab5078b78a80a238c224f02d8e0a0e22d736b79b7be5d8eb253df4ade7445fab"
+    }
+  }
 }
