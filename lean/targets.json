@@ -24,6 +24,30 @@
           "value": "猜想问，固定 $k$ 和 $n$ 的剩余类后，自幂整数商的余数能否由一个关于 $n$ 的 $k$ 次多项式给出。"
         }
       },
+      "review": {
+        "boundary_cases": "The range includes k=1 and n=2, where the integer modulus is one. For every eligible n the division denominator and both moduli are positive.",
+        "correspondence": {
+          "conclusion": "For each positive k, one family of 2k labeled complex polynomials, each of degree exactly k, is required to give all specified remainders when the input selects its residue class modulo 2k.",
+          "correspondence": "Lean orders the quantifiers as forall k, exists P, then forall eligible n, with a separate universal degree obligation on the initial 2k entries. The evaluation equality uses a cast of the integer remainder.",
+          "definitions": "The local quotient, finite residue indexing via an initial segment of a natural-indexed family, complex polynomial evaluation and least nonnegative integer remainder correspond to the frozen definitions.",
+          "hypotheses": "The outer variable is a positive integer k. The input is any integer n>k. The frozen definition of a(n) for n≥2 therefore covers every input that the proposition uses.",
+          "reviewer": "site-review-mIGd6A4OciBmtjERlJQ9Xa8ScvYRrEkgHCX-RH2EeIM",
+          "scope": "The frozen proposition is the shared family-existence assertion. PDF p. 66 gives additional proposed identities for classes 0 and −1. Theorem III is credited on its printed domain n>2.",
+          "source_statement": "The manuscript follows the common opening of Conjecture XVII on PDF pp. 5 and 66 and uses the sequence definition on PDF p. 1."
+        },
+        "dependencies": "The frozen target imports Mathlib only. The paper gives the exact quotient on p. 1 and an integer expansion on p. 6. The later TrureTuring disproof is separate from source registration.",
+        "domains": "The index variables and residue selector use ℕ, the exact quotient and its remainder use ℤ, and the degree-k polynomials and their evaluations use ℂ.",
+        "evidence": {
+          "audit_sha256": "4fe890c6fe2fcfafa350f755e14822a68cdeb313b14a9feb0aec25d897f3e041",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9030e46649053e2ac2f174fbc78cb419420dcda5ecb65cda82ecbbddfdf2b1b"
+        },
+        "nonvacuity": "Every positive k admits n=k+1 and each required residue is attained at n=r+2k when 0≤r<2k, so all 2k entries are used.",
+        "preparer": "site-publication-3821e709bc1e355709a09ee98000c6bbf9b52b15",
+        "reviewer": "site-review-mIGd6A4OciBmtjERlJQ9Xa8ScvYRrEkgHCX-RH2EeIM",
+        "source_sha256": "5939cb3e691fbad11994158ac9ae4442e601cfd81cdad68f0da71463c2ce5435",
+        "target_digest": "ab5078b78a80a238c224f02d8e0a0e22d736b79b7be5d8eb253df4ade7445fab"
+      },
       "source": {
         "authors": [
           "Mathew Englander"
@@ -34,7 +58,7 @@
         "revision": "3821e709bc1e355709a09ee98000c6bbf9b52b15",
         "sha256": "5939cb3e691fbad11994158ac9ae4442e601cfd81cdad68f0da71463c2ce5435"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab5078b78a80a238c224f02d8e0a0e22d736b79b7be5d8eb253df4ade7445fab"
     }
   }
