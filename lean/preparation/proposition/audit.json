@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least possible used index is n=2 when k=1. The sequence values at n=0 and n=1 are outside the conjecture’s evaluation domain.",
+      "clause": "exact-sequence-quotient",
+      "conclusion": "The local integer-valued function therefore gives the exact quotient on the entire domain used by the target, before the second operation taking a remainder.",
+      "definitions": "The numerator uses the integer base n with exponent n+1 and adds the separately powered integer −1. The denominator is the square of n+1.",
+      "dependencies": "The local definition uses Mathlib-supported integer exponentiation and division. The manuscript quotient is traced to Englander’s PDF pp. 1 and 6.",
+      "hypotheses": "The denominator is positive on all used inputs. Englander’s summation formula (ii) on PDF p. 6 expresses the quotient as an integer for n > 0.",
+      "nonvacuity": "There are admissible arguments for every positive k, starting with n=k+1, and the denominator is nonzero at each of them.",
+      "quantifiers": "The frozen sequence definition is used at each index n at least two. The quantifiers k > 0 and n > k enforce this at every evaluation.",
+      "scope_and_credit": "Englander defines the sequence on PDF p. 1. The frozen introduction describes its restriction to the indices that the conjecture actually uses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal assertion excludes k=0 and includes k=1. At k=1 the family has two relevant entries and is already subject to the full n-domain.",
+      "clause": "positive-k-fixed-family",
+      "conclusion": "One family must serve every admissible input for its k, and every first 2k entry must satisfy its degree obligation.",
+      "definitions": "The witness is a natural-indexed function to complex polynomials. Its restriction to the first 2k indices represents the manuscript’s indexed family.",
+      "dependencies": "The family uses Polynomial ℂ from Mathlib. Values at indices at least 2k are unconstrained and a finite indexed family can be extended there arbitrarily.",
+      "hypotheses": "The explicit premise 0 < k selects exactly the positive integers from ℕ, as in the first sentence of Conjecture XVII on PDF pp. 5 and 66.",
+      "nonvacuity": "Since k is positive, the set of required indices has size 2k and the evaluation obligation includes the input n=k+1.",
+      "quantifiers": "The universal binder for k precedes a single existential family binder, which precedes the universal binder for n. The family may depend on k.",
+      "scope_and_credit": "The fixed-family existence assertion is the opening of Englander’s Conjecture XVII. It appears with the same scope on PDF pp. 5 and 66.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Residue zero and residue 2k−1 are both included. The zero polynomial has natDegree zero and cannot satisfy the degree equation for positive k.",
+      "clause": "residue-indices-and-exact-degree",
+      "conclusion": "Every indexed entry has degree equal to k, and evaluation uses the class of n modulo 2k exactly as the displayed subscript specifies.",
+      "definitions": "The bound r < 2*k gives indices 0 through 2k−1. Polynomial.natDegree expresses the exact degree when k is positive.",
+      "dependencies": "The clauses use the natural-number remainder and Mathlib’s natDegree and eval, with the evaluation input coerced from ℕ to ℂ.",
+      "hypotheses": "Positivity of k makes the selector modulus 2k positive, so every selected index is among the entries covered by the degree condition.",
+      "nonvacuity": "Every residue is attained by some admissible n. Taking n=r+2k gives n>k and retains residue r for 0≤r<2k.",
+      "quantifiers": "The degree condition is universal in r over the first 2k entries. Each n then selects the single entry indexed by its remainder modulo 2k.",
+      "scope_and_credit": "Englander indexes the polynomial by n mod 2k. The frozen family records one polynomial per class. The cited disproof also rules out a pairwise-distinct family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target omits n=k, includes n=k+1, and retains n=2 when k=1. Theorem III in the source has the stricter n>2 domain.",
+      "clause": "strict-admissible-inputs",
+      "conclusion": "The conclusion is an equality at every admissible input. In particular the selected residue-class polynomial must give the correct value at each such n.",
+      "definitions": "Using a natural n with k < n covers exactly the eligible integers because the outer quantifier assumes a positive integer k.",
+      "dependencies": "The domain comes from the order on ℕ and the target’s implication. The source for the exact inequality is PDF pp. 5 and 66.",
+      "hypotheses": "The only evaluation premise is the strict inequality k < n. It implies n≥2 together with the separate outer premise 0 < k.",
+      "nonvacuity": "The set of inputs begins at k+1 for each k and contains infinitely many indices. The evaluation requirement has an actual instance at k=1, n=2.",
+      "quantifiers": "After fixing k and selecting P, the same equality is required for every integer n strictly greater than k.",
+      "scope_and_credit": "This input range is the one Englander printed in Conjecture XVII. His Theorem III on PDF p. 1 supplies narrower credit for k=1 and n>2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 and n=2 the integer modulus is one, which yields the valid remainder zero. The same inequality excludes zero modulus throughout the domain.",
+      "clause": "positive-modulus-and-equality",
+      "conclusion": "The equality identifies the complex value of the selected polynomial with the least nonnegative integer remainder itself as a complex scalar.",
+      "definitions": "The left side evaluates a complex polynomial at the embedded integer n. The right side forms the integer remainder modulo the entire sum n^k+(-1)^k, then embeds it in ℂ.",
+      "dependencies": "The formal operations are natural remainder for the index, integer remainder for the quotient, and the integer-to-complex embedding for their scalar comparison.",
+      "hypotheses": "Since n≥2 and k≥1, n^k≥2 and adding the sign term leaves a positive modulus. The index modulus 2k is also positive.",
+      "nonvacuity": "Both remainder operations are defined with positive modulus at every eligible index. No evaluation requirement is lost at the modulus-one endpoint.",
+      "quantifiers": "The equality is under the universal evaluation quantifier and refers back to the one family previously chosen for k.",
+      "scope_and_credit": "The modulus and equality come from the family-existence sentence in Englander’s Conjecture XVII. Its later class-specific formulas are recorded at separate locators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Complex coefficients leave the admissible integer input range unchanged. At modulus one the convention still fixes the value zero.",
+      "clause": "coefficient-and-remainder-conventions",
+      "conclusion": "The claim asks for existence with complex coefficients while keeping the residues as integers before coercion. A rational or real witness would also induce a complex witness.",
+      "definitions": "Polynomial ℂ implements the manuscript’s explicit coefficient convention. The remainder of an integer by a positive integer is its least nonnegative representative.",
+      "dependencies": "Mathlib provides complex polynomials and the canonical embeddings of natural and integer values into ℂ. The literal positive target uses only Mathlib.",
+      "hypotheses": "The source leaves coefficients unspecified in the conjecture paragraph. The frozen statement makes the complex convention explicit and the target guarantees both moduli positive.",
+      "nonvacuity": "Each residue class occurs above k, and all complex polynomials of degree k remain eligible witnesses before the evaluation constraints are imposed.",
+      "quantifiers": "The complex coefficient choice applies to every polynomial witness for every positive k, with the remainder condition for every admissible input n.",
+      "scope_and_credit": "Englander is the source of the conjecture. The explicit complex convention is a choice of formalization. The later fixed TrureTuring result supplies the disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9030e46649053e2ac2f174fbc78cb419420dcda5ecb65cda82ecbbddfdf2b1b",
+  "repository": "lean4human/L4H-20261210-110804-92F9-englander-a081215-xvii-polynomial-remainders",
+  "reviewer_operation": "site-review-mIGd6A4OciBmtjERlJQ9Xa8ScvYRrEkgHCX-RH2EeIM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target agree on the exact quotient, positive k, the fixed family of 2k complex polynomials, the exact degree for each index, all integers n>k, the residue selector, and the least nonnegative remainder equality. This is the full family-existence assertion shared by PDF pp. 5 and 66 of Englander’s Conjecture XVII, with the coefficient convention explicit. The two further class formulas on p. 66 are separate assertions about specific values. Theorem III has its own strict n>2 boundary, while the frozen conjecture retains n=2 when k=1.",
+  "source_digest": "5939cb3e691fbad11994158ac9ae4442e601cfd81cdad68f0da71463c2ce5435",
+  "target_id": "proposition"
+}

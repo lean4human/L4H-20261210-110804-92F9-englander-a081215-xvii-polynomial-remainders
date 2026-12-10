@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $a(n)$ be the exact integer quotient defining OEIS A081215.\n\n$$\na(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.\n$$",
+      "id": "exact-sequence-quotient",
+      "lean_fragment": "  let a : ℕ → ℤ := fun n =>\n    ((n : ℤ) ^ (n + 1) + (-1 : ℤ) ^ n) / ((n : ℤ) + 1) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following assertion true? For every positive integer $k$, there is a fixed family of complex polynomials $P_{k,0},\\ldots,P_{k,2k-1}$, each of degree exactly $k$",
+      "id": "positive-k-fixed-family",
+      "lean_fragment": "  ∀ k : ℕ, 0 < k → ∃ P : ℕ → Polynomial ℂ,\n    (∀ r : ℕ, r < 2 * k → (P r).natDegree = k) ∧\n    ∀ n : ℕ, k < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$P_{k,0},\\ldots,P_{k,2k-1}$, each of degree exactly $k$, such that for every integer $n>k$",
+      "id": "residue-indices-and-exact-degree",
+      "lean_fragment": "    (∀ r : ℕ, r < 2 * k → (P r).natDegree = k) ∧\n    ∀ n : ℕ, k < n →\n      (P (n % (2 * k))).eval (n : ℂ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that for every integer $n>k$,\n\n$$\nP_{k,\\,n\\bmod 2k}(n)=a(n)\\bmod \\bigl(n^k+(-1)^k\\bigr).\n$$",
+      "id": "strict-admissible-inputs",
+      "lean_fragment": "    ∀ n : ℕ, k < n →\n      (P (n % (2 * k))).eval (n : ℂ) =\n        ((a n % ((n : ℤ) ^ k + (-1 : ℤ) ^ k) : ℤ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_{k,\\,n\\bmod 2k}(n)=a(n)\\bmod \\bigl(n^k+(-1)^k\\bigr).\n$$",
+      "id": "positive-modulus-and-equality",
+      "lean_fragment": "      (P (n % (2 * k))).eval (n : ℂ) =\n        ((a n % ((n : ℤ) ^ k + (-1 : ℤ) ^ k) : ℤ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper leaves the coefficient field unspecified. This formulation allows complex coefficients. The symbol $\\bmod$ denotes the least nonnegative remainder.",
+      "id": "coefficient-and-remainder-conventions",
+      "lean_fragment": "  ∀ k : ℕ, 0 < k → ∃ P : ℕ → Polynomial ℂ,\n    (∀ r : ℕ, r < 2 * k → (P r).natDegree = k) ∧\n    ∀ n : ℕ, k < n →\n      (P (n % (2 * k))).eval (n : ℂ) =\n        ((a n % ((n : ℤ) ^ k + (-1 : ℤ) ^ k) : ℤ) : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3821e709bc1e355709a09ee98000c6bbf9b52b15",
+  "reading": {
+    "en": {
+      "contribution": "This registration states the family-existence assertion from PDF pages 5 and 66 as a fixed positive proposition, with complex coefficients and the exact quotient on every eligible input. The TrureTuring disproof is a separate proof submission.",
+      "credit": "Mathew Englander posed Conjecture XVII in Comments on OEIS A081215, dated 19 October 2020. His Theorem III treats k=1 for n>2. The later fixed TrureTuring declaration gives the disproof of the full existence assertion over complex coefficients.",
+      "motivation": "Englander asks whether the residue class of the input makes the remainder of the exact self-power quotient a degree-k polynomial for each positive k.",
+      "statement": "For each integer $n\\ge 2$, let $a(n)$ be the exact integer quotient defining OEIS A081215.\n\n$$\na(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.\n$$\n\nIs the following assertion true? For every positive integer $k$, there is a fixed family of complex polynomials $P_{k,0},\\ldots,P_{k,2k-1}$, each of degree exactly $k$, such that for every integer $n>k$,\n\n$$\nP_{k,\\,n\\bmod 2k}(n)=a(n)\\bmod \\bigl(n^k+(-1)^k\\bigr).\n$$",
+      "title": "Englander’s Conjecture XVII on polynomial remainders of OEIS A081215"
+    },
+    "zh": {
+      "contribution": "本登记把 PDF 第 5 页与第 66 页首段共有的多项式族存在断言固定为正命题，显式采用复系数并保留所有适用整数下标。已有的 TrureTuring 否证留作独立的解答提交。",
+      "credit": "Mathew Englander 在署日期 2020 年 10 月 19 日的《Comments on OEIS A081215》中提出猜想 XVII。其定理 III 处理 k=1、n>2 的范围。TrureTuring 的固定声明否证了允许复系数的完整多项式族存在断言。",
+      "motivation": "恩格兰德问，对每个正整数 k，固定下标的剩余类后，自幂整数商的余数能否由一个恰为 k 次的多项式表示。",
+      "statement": "对每个整数 $n\\ge 2$，令 $a(n)$ 为下式给出的整数商，即 OEIS A081215 的第 $n$ 项。\n\n$$\na(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.\n$$\n\n下述断言是否成立？对每个正整数 $k$，存在一组固定的复系数多项式 $P_{k,0},\\ldots,P_{k,2k-1}$，每个多项式的次数恰为 $k$，使得对每个整数 $n>k$ 都有\n\n$$\nP_{k,\\,n\\bmod 2k}(n)=a(n)\\bmod \\bigl(n^k+(-1)^k\\bigr).\n$$",
+      "title": "恩格兰德关于 OEIS A081215 多项式余数的猜想 XVII"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110804-92F9-englander-a081215-xvii-polynomial-remainders",
+  "review_scope": {
+    "boundary_cases": "The range includes k=1 and n=2, where the integer modulus is one. For every eligible n the division denominator and both moduli are positive.",
+    "correspondence": {
+      "conclusion": "For each positive k, one family of 2k labeled complex polynomials, each of degree exactly k, is required to give all specified remainders when the input selects its residue class modulo 2k.",
+      "correspondence": "Lean orders the quantifiers as forall k, exists P, then forall eligible n, with a separate universal degree obligation on the initial 2k entries. The evaluation equality uses a cast of the integer remainder.",
+      "definitions": "The local quotient, finite residue indexing via an initial segment of a natural-indexed family, complex polynomial evaluation and least nonnegative integer remainder correspond to the frozen definitions.",
+      "hypotheses": "The outer variable is a positive integer k. The input is any integer n>k. The frozen definition of a(n) for n≥2 therefore covers every input that the proposition uses.",
+      "reviewer": "site-review-mIGd6A4OciBmtjERlJQ9Xa8ScvYRrEkgHCX-RH2EeIM",
+      "scope": "The frozen proposition is the shared family-existence assertion. PDF p. 66 gives additional proposed identities for classes 0 and −1. Theorem III is credited on its printed domain n>2.",
+      "source_statement": "The manuscript follows the common opening of Conjecture XVII on PDF pp. 5 and 66 and uses the sequence definition on PDF p. 1."
+    },
+    "dependencies": "The frozen target imports Mathlib only. The paper gives the exact quotient on p. 1 and an integer expansion on p. 6. The later TrureTuring disproof is separate from source registration.",
+    "domains": "The index variables and residue selector use ℕ, the exact quotient and its remainder use ℤ, and the degree-k polynomials and their evaluations use ℂ.",
+    "nonvacuity": "Every positive k admits n=k+1 and each required residue is attained at n=r+2k when 0≤r<2k, so all 2k entries are used.",
+    "preparer": "site-publication-3821e709bc1e355709a09ee98000c6bbf9b52b15",
+    "reviewer": "site-review-mIGd6A4OciBmtjERlJQ9Xa8ScvYRrEkgHCX-RH2EeIM",
+    "source_sha256": "5939cb3e691fbad11994158ac9ae4442e601cfd81cdad68f0da71463c2ce5435",
+    "target_digest": "ab5078b78a80a238c224f02d8e0a0e22d736b79b7be5d8eb253df4ade7445fab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mathew Englander"
+    ],
+    "locator": "Conjecture XVII, PDF p. 5 and the opening paragraph on p. 66. The quotient is defined on PDF p. 1.",
+    "path": "README.md",
+    "prior_credit": "Mathew Englander posed Conjecture XVII. His Theorem III proves the remainder formula for $k=1$ on the domain $n>2$. TrureTuring’s cited Lean declaration refutes the full conjecture over $\\mathbb{C}$ using the even residue class for $k=1$, including $n=2$.",
+    "revision": "3821e709bc1e355709a09ee98000c6bbf9b52b15",
+    "sha256": "5939cb3e691fbad11994158ac9ae4442e601cfd81cdad68f0da71463c2ce5435"
+  },
+  "source_digest": "5939cb3e691fbad11994158ac9ae4442e601cfd81cdad68f0da71463c2ce5435",
+  "sources": {
+    "README.md": {
+      "sha256": "5939cb3e691fbad11994158ac9ae4442e601cfd81cdad68f0da71463c2ce5435"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun n =>\n    ((n : ℤ) ^ (n + 1) + (-1 : ℤ) ^ n) / ((n : ℤ) + 1) ^ 2\n  ∀ k : ℕ, 0 < k → ∃ P : ℕ → Polynomial ℂ,\n    (∀ r : ℕ, r < 2 * k → (P r).natDegree = k) ∧\n    ∀ n : ℕ, k < n →\n      (P (n % (2 * k))).eval (n : ℂ) =\n        ((a n % ((n : ℤ) ^ k + (-1 : ℤ) ^ k) : ℤ) : ℂ)\n",
+    "state": "preparing",
+    "target_digest": "ab5078b78a80a238c224f02d8e0a0e22d736b79b7be5d8eb253df4ade7445fab"
+  },
+  "target_id": "proposition"
+}
